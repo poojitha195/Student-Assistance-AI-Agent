@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assistance AI Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <div class="icon">🎓</div>
+        <h1>Student Assistance AI Agent</h1>
+        <p class="subtitle">Ask questions about studies, exams and career guidance.</p>
+
+        <form method="POST" action="/">
+            <label for="question">Your question</label>
+            <input
+                id="question"
+                type="text"
+                name="question"
+                placeholder="Example: How can I prepare for exams?"
+                value="{{ question }}"
+                required
+                autocomplete="off"
+            >
+            <button type="submit">Ask AI</button>
+        </form>
+
+        {% if answer %}
+        <section class="answer" aria-live="polite">
+            <h2>AI Agent Answer</h2>
+            <p>{{ answer }}</p>
+        </section>
+        {% endif %}
+
+        <section class="examples">
+            <h2>Try asking</h2>
+            <ul>
+                <li>What is Python?</li>
+                <li>What is DBMS?</li>
+                <li>What is Artificial Intelligence?</li>
+                <li>How can I prepare for exams?</li>
+                <li>What skills are needed for internships?</li>
+            </ul>
+        </section>
+        <footer>Student Assistance AI Agent · Python + Flask + Scikit-learn</footer>
+    </main>
+</body>
+</html>
